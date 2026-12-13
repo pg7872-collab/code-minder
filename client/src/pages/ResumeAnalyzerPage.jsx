@@ -1,36 +1,39 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FileText,
   History,
   Trash2,
   ArrowRight,
   Sparkles,
-  AlertCircle
 } from 'lucide-react';
 
 import { resumeApi } from '../api/resumeApi.js';
 import { ResumeUploader } from '../components/resume/ResumeUploader.jsx';
 import { ResumeAnalysisView } from '../components/resume/ResumeAnalysisView.jsx';
-import { SkeletonLoader } from '../components/common/Skeleton.jsx';
 import { Toast } from '../components/common/Toast.jsx';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 export const ResumeAnalyzerPage = () => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const [currentAnalysis, setCurrentAnalysis] = useState(null);
   const [history, setHistory] = useState([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loadingHistory, setLoadingHistory] = useState(true);
   const [toast, setToast] = useState({
     message: '',
-    type: 'success'
+    type: 'success',
   });
 
   const navigate = useNavigate();
 
+  const headingClass = isDark ? 'text-white' : 'text-slate-900';
+  const descriptionClass = isDark ? 'text-slate-300' : 'text-slate-600';
+
   const fetchHistory = async () => {
     try {
       setLoadingHistory(true);
-
       const res = await resumeApi.getHistory();
 
       if (res.success) {
@@ -58,7 +61,7 @@ export const ResumeAnalyzerPage = () => {
 
         setToast({
           message: 'Resume analysis completed with Gemini!',
-          type: 'success'
+          type: 'success',
         });
 
         await fetchHistory();
@@ -66,7 +69,7 @@ export const ResumeAnalyzerPage = () => {
     } catch (err) {
       setToast({
         message: err.message || 'Failed to analyze resume.',
-        type: 'error'
+        type: 'error',
       });
     } finally {
       setIsAnalyzing(false);
@@ -84,7 +87,7 @@ export const ResumeAnalyzerPage = () => {
     } catch (err) {
       setToast({
         message: err.message || 'Could not load record',
-        type: 'error'
+        type: 'error',
       });
     }
   };
@@ -101,7 +104,7 @@ export const ResumeAnalyzerPage = () => {
 
       setToast({
         message: 'Analysis record deleted.',
-        type: 'info'
+        type: 'info',
       });
 
       if (currentAnalysis?._id === id) {
@@ -112,7 +115,7 @@ export const ResumeAnalyzerPage = () => {
     } catch (err) {
       setToast({
         message: err.message || 'Failed to delete record',
-        type: 'error'
+        type: 'error',
       });
     }
   };
@@ -122,7 +125,7 @@ export const ResumeAnalyzerPage = () => {
   };
 
   return (
-    <div className="space-y-8 pb-12 text-slate-900">
+    <div className="space-y-8 pb-12">
 
       {/* Toast */}
       {toast.message && (
@@ -137,12 +140,12 @@ export const ResumeAnalyzerPage = () => {
 
       {/* Header */}
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+        <h1 className={`text-2xl sm:text-3xl font-black tracking-tight flex items-center gap-2 ${headingClass}`}>
           <span>AI Resume Analyzer</span>
           <Sparkles className="w-6 h-6 text-purple-500" />
         </h1>
 
-        <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+        <p className={`text-xs sm:text-sm mt-1 leading-relaxed ${descriptionClass}`}>
           Upload your resume in PDF format to receive role-aligned
           ATS audit, keyword gaps, and Google XYZ bullet rewrites.
         </p>
@@ -159,9 +162,9 @@ export const ResumeAnalyzerPage = () => {
       {/* Detailed Analysis */}
       {currentAnalysis && (
         <div className="space-y-4">
-
           <div className="flex justify-end">
             <button
+              type="button"
               onClick={() => setCurrentAnalysis(null)}
               className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
             >
@@ -174,24 +177,21 @@ export const ResumeAnalyzerPage = () => {
             onDelete={handleDeleteAnalysis}
             onStartInterviewWithTopics={handleStartInterviewWithTopics}
           />
-
         </div>
       )}
 
       {/* Previous Analyses History */}
       <div className="bg-[#111827] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
 
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
           <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
             <History className="w-4 h-4 text-indigo-400" />
             Previous Resume Analyses
           </h3>
 
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-slate-300">
             {history.length} Saved Records
           </span>
-
         </div>
 
         {loadingHistory ? (
@@ -199,48 +199,39 @@ export const ResumeAnalyzerPage = () => {
             Loading analysis history...
           </div>
         ) : history.length === 0 ? (
-
           <p className="text-xs text-slate-300 py-6 text-center">
             No previous resume scans found. Upload a resume above
             to save your first audit.
           </p>
-
         ) : (
-
-          <div className="divide-y divide-slate-800/80">
-
+          <div className="divide-y divide-slate-700/80">
             {history.map((item) => (
               <div
                 key={item._id}
-                className="py-3 flex items-center justify-between hover:bg-slate-800/30 px-2 rounded-xl transition-colors group"
+                className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-800/30 px-2 rounded-xl transition-colors group"
               >
-
-                <div className="space-y-1">
-
-                  <div className="flex items-center space-x-2">
-
-                    <span className="font-semibold text-sm text-slate-200 group-hover:text-indigo-300 transition-colors">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-sm text-slate-100 group-hover:text-indigo-300 transition-colors break-all">
                       {item.originalFileName}
                     </span>
 
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">
+                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-medium">
                       {item.targetRole}
                     </span>
-
                   </div>
 
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-300">
                     Scanned on{' '}
                     {new Date(item.createdAt).toLocaleDateString()}
                     {' '}• ATS Readiness:{' '}
                     {item.atsFeedback?.score || item.overallScore}%
                   </p>
-
                 </div>
 
                 <div className="flex items-center space-x-2">
-
                   <button
+                    type="button"
                     onClick={() => handleSelectHistory(item._id)}
                     className="px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
                   >
@@ -249,23 +240,19 @@ export const ResumeAnalyzerPage = () => {
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => handleDeleteAnalysis(item._id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                    className="p-1.5 rounded-lg text-slate-300 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
                     title="Delete record"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
-
                 </div>
-
               </div>
             ))}
-
           </div>
         )}
-
       </div>
-
     </div>
   );
 };
