@@ -1,57 +1,24 @@
 import React from 'react';
 import { useTheme } from '../../context/ThemeContext';
-import {
-  Search,
-  RotateCcw,
-} from 'lucide-react';
+import { Search, RotateCcw } from 'lucide-react';
 
 const TOPICS = [
-  'All',
-  'Arrays',
-  'Strings',
-  'Linked Lists',
-  'Trees',
-  'Binary Search Trees',
-  'Graphs',
-  'Dynamic Programming',
-  'Greedy',
-  'Backtracking',
-  'Binary Search',
-  'Stack',
-  'Queue',
-  'Heap',
-  'Hashing',
-  'Trie',
-  'Bit Manipulation',
-  'Two Pointers',
-  'Sliding Window',
-  'Math',
-  'Matrix',
-  'Design',
+  'All', 'Arrays', 'Strings', 'Linked Lists', 'Trees',
+  'Binary Search Trees', 'Graphs', 'Dynamic Programming',
+  'Greedy', 'Backtracking', 'Binary Search', 'Stack',
+  'Queue', 'Heap', 'Hashing', 'Trie', 'Bit Manipulation',
+  'Two Pointers', 'Sliding Window', 'Math', 'Matrix', 'Design',
 ];
 
 const PLATFORMS = [
-  'All',
-  'LeetCode',
-  'GeeksforGeeks',
-  'CodeStudio',
-  'Codeforces',
-  'HackerRank',
-  'Other',
+  'All', 'LeetCode', 'GeeksforGeeks', 'CodeStudio',
+  'Codeforces', 'HackerRank', 'Other',
 ];
 
-const DIFFICULTIES = [
-  'All',
-  'Easy',
-  'Medium',
-  'Hard',
-];
+const DIFFICULTIES = ['All', 'Easy', 'Medium', 'Hard'];
 
 const STATUSES = [
-  'All',
-  'Solved',
-  'In Progress',
-  'Not Started',
+  'All', 'Solved', 'In Progress', 'Not Started',
 ];
 
 export const QuestionFilters = ({
@@ -84,11 +51,8 @@ export const QuestionFilters = ({
           : 'bg-white border-slate-200 shadow-sm'
       }`}
     >
-
       {/* Search Bar and Quick Toggles */}
       <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-
-        {/* Search Input */}
         <div className="relative flex-1">
           <Search
             className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 ${
@@ -109,7 +73,6 @@ export const QuestionFilters = ({
 
         {/* Revision Filter and Reset */}
         <div className="flex items-center space-x-2">
-
           <button
             type="button"
             onClick={() =>
@@ -120,7 +83,9 @@ export const QuestionFilters = ({
             }
             className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
               filters.needsRevision === 'true'
-                ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40'
+                ? isDark
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                  : 'bg-amber-50 text-amber-700 border-amber-300'
                 : buttonClass
             }`}
           >
@@ -145,102 +110,74 @@ export const QuestionFilters = ({
           isDark ? 'border-slate-700' : 'border-slate-200'
         }`}
       >
-
-        {/* Topic */}
         <div>
           <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${labelClass}`}>
             Topic
           </label>
-
           <select
             value={filters.topic || 'All'}
-            onChange={(e) =>
-              onFilterChange('topic', e.target.value)
-            }
+            onChange={(e) => onFilterChange('topic', e.target.value)}
             className={selectClass}
           >
             {TOPICS.map((topic) => (
-              <option key={topic} value={topic}>
-                {topic}
-              </option>
+              <option key={topic} value={topic}>{topic}</option>
             ))}
           </select>
         </div>
 
-        {/* Difficulty */}
         <div>
           <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${labelClass}`}>
             Difficulty
           </label>
-
           <select
             value={filters.difficulty || 'All'}
-            onChange={(e) =>
-              onFilterChange('difficulty', e.target.value)
-            }
+            onChange={(e) => onFilterChange('difficulty', e.target.value)}
             className={selectClass}
           >
             {DIFFICULTIES.map((difficulty) => (
-              <option key={difficulty} value={difficulty}>
-                {difficulty}
-              </option>
+              <option key={difficulty} value={difficulty}>{difficulty}</option>
             ))}
           </select>
         </div>
 
-        {/* Platform */}
         <div>
           <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${labelClass}`}>
             Platform
           </label>
-
           <select
             value={filters.platform || 'All'}
-            onChange={(e) =>
-              onFilterChange('platform', e.target.value)
-            }
+            onChange={(e) => onFilterChange('platform', e.target.value)}
             className={selectClass}
           >
             {PLATFORMS.map((platform) => (
-              <option key={platform} value={platform}>
-                {platform}
-              </option>
+              <option key={platform} value={platform}>{platform}</option>
             ))}
           </select>
         </div>
 
-        {/* Status */}
         <div>
           <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${labelClass}`}>
             Status
           </label>
-
           <select
             value={filters.status || 'All'}
-            onChange={(e) =>
-              onFilterChange('status', e.target.value)
-            }
+            onChange={(e) => onFilterChange('status', e.target.value)}
             className={selectClass}
           >
             {STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
+              <option key={status} value={status}>{status}</option>
             ))}
           </select>
         </div>
 
-        {/* Sort Order */}
         <div>
           <label className={`block text-[11px] font-bold uppercase tracking-wider mb-1 ${labelClass}`}>
             Sort Order
           </label>
-
           <select
             value={`${filters.sortBy || 'dateSolved'}_${filters.sortOrder || 'desc'}`}
             onChange={(e) => {
               const [sortBy, sortOrder] = e.target.value.split('_');
-
               onFilterChange('sortBy', sortBy);
               onFilterChange('sortOrder', sortOrder);
             }}
@@ -254,7 +191,6 @@ export const QuestionFilters = ({
             <option value="difficulty_desc">Difficulty (Hard-Easy)</option>
           </select>
         </div>
-
       </div>
     </div>
   );
