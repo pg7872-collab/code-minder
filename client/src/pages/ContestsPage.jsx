@@ -89,11 +89,11 @@ export const ContestsPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <span>Coding Contest Aggregator</span>
             <Trophy className="w-6 h-6 text-amber-400" />
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+         <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Live schedule for LeetCode, Codeforces, CodeChef, and AtCoder with automatic local timezone conversion.
           </p>
         </div>
