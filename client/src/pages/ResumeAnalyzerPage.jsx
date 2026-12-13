@@ -31,6 +31,14 @@ export const ResumeAnalyzerPage = () => {
   const headingClass = isDark ? 'text-white' : 'text-slate-900';
   const descriptionClass = isDark ? 'text-slate-300' : 'text-slate-600';
 
+  const panelClass = isDark
+    ? 'bg-[#111827] border-slate-800'
+    : 'bg-white border-slate-200 shadow-sm';
+
+  const bodyClass = isDark ? 'text-slate-300' : 'text-slate-600';
+
+  const dividerClass = isDark ? 'border-slate-800' : 'border-slate-200';
+
   const fetchHistory = async () => {
     try {
       setLoadingHistory(true);
@@ -126,15 +134,12 @@ export const ResumeAnalyzerPage = () => {
 
   return (
     <div className="space-y-8 pb-12">
-
       {/* Toast */}
       {toast.message && (
         <Toast
           message={toast.message}
           type={toast.type}
-          onClose={() =>
-            setToast({ message: '', type: 'success' })
-          }
+          onClose={() => setToast({ message: '', type: 'success' })}
         />
       )}
 
@@ -166,7 +171,11 @@ export const ResumeAnalyzerPage = () => {
             <button
               type="button"
               onClick={() => setCurrentAnalysis(null)}
-              className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+              className={`px-4 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+                isDark
+                  ? 'bg-slate-900 border-slate-700 text-white hover:bg-slate-800'
+                  : 'bg-white border-slate-300 text-slate-900 hover:bg-slate-100'
+              }`}
             >
               ← Upload Another Resume
             </button>
@@ -181,47 +190,52 @@ export const ResumeAnalyzerPage = () => {
       )}
 
       {/* Previous Analyses History */}
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <History className="w-4 h-4 text-indigo-400" />
+      <div className={`border rounded-2xl p-6 shadow-xl space-y-4 ${panelClass}`}>
+        <div className={`flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${dividerClass}`}>
+          <h3 className={`text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${headingClass}`}>
+            <History className="w-4 h-4 text-indigo-500" />
             Previous Resume Analyses
           </h3>
 
-          <span className="text-xs text-slate-300">
+          <span className={`text-xs ${bodyClass}`}>
             {history.length} Saved Records
           </span>
         </div>
 
         {loadingHistory ? (
-          <div className="py-4 text-center text-xs text-slate-300">
+          <div className={`py-4 text-center text-xs ${bodyClass}`}>
             Loading analysis history...
           </div>
         ) : history.length === 0 ? (
-          <p className="text-xs text-slate-300 py-6 text-center">
+          <p className={`text-xs py-6 text-center ${bodyClass}`}>
             No previous resume scans found. Upload a resume above
             to save your first audit.
           </p>
         ) : (
-          <div className="divide-y divide-slate-700/80">
+          <div className={`divide-y ${isDark ? 'divide-slate-700/80' : 'divide-slate-200'}`}>
             {history.map((item) => (
               <div
                 key={item._id}
-                className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-800/30 px-2 rounded-xl transition-colors group"
+                className={`py-3 flex flex-wrap items-center justify-between gap-3 px-2 rounded-xl transition-colors group ${
+                  isDark ? 'hover:bg-slate-800/30' : 'hover:bg-slate-100'
+                }`}
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-sm text-slate-100 group-hover:text-indigo-300 transition-colors break-all">
+                    <span className={`font-semibold text-sm group-hover:text-indigo-500 transition-colors break-all ${headingClass}`}>
                       {item.originalFileName}
                     </span>
 
-                    <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-medium">
+                    <span className={`text-xs px-2 py-0.5 rounded font-medium ${
+                      isDark
+                        ? 'bg-slate-800 text-slate-200'
+                        : 'bg-slate-100 text-slate-700'
+                    }`}>
                       {item.targetRole}
                     </span>
                   </div>
 
-                  <p className="text-[11px] text-slate-300">
+                  <p className={`text-[11px] ${bodyClass}`}>
                     Scanned on{' '}
                     {new Date(item.createdAt).toLocaleDateString()}
                     {' '}• ATS Readiness:{' '}
@@ -233,7 +247,7 @@ export const ResumeAnalyzerPage = () => {
                   <button
                     type="button"
                     onClick={() => handleSelectHistory(item._id)}
-                    className="px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-500 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
                   >
                     <span>View Report</span>
                     <ArrowRight className="w-3 h-3" />
@@ -242,7 +256,11 @@ export const ResumeAnalyzerPage = () => {
                   <button
                     type="button"
                     onClick={() => handleDeleteAnalysis(item._id)}
-                    className="p-1.5 rounded-lg text-slate-300 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                    className={`p-1.5 rounded-lg transition-colors ${
+                      isDark
+                        ? 'text-slate-300 hover:text-rose-400 hover:bg-rose-500/10'
+                        : 'text-slate-600 hover:text-rose-600 hover:bg-rose-50'
+                    }`}
                     title="Delete record"
                   >
                     <Trash2 className="w-4 h-4" />

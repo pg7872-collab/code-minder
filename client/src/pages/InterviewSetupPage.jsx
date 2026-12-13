@@ -33,6 +33,18 @@ export const InterviewSetupPage = () => {
 
   const headingClass = isDark ? 'text-white' : 'text-slate-900';
   const descriptionClass = isDark ? 'text-slate-300' : 'text-slate-600';
+  const cardClass = isDark
+    ? 'bg-[#111827] border-slate-800'
+    : 'bg-white border-slate-200 shadow-sm';
+
+  const cardHeadingClass = isDark ? 'text-white' : 'text-slate-900';
+  const cardBodyClass = isDark ? 'text-slate-300' : 'text-slate-600';
+
+  const innerBadgeClass = isDark
+    ? 'bg-slate-800 text-slate-200'
+    : 'bg-slate-100 text-slate-700';
+
+  const dividerClass = isDark ? 'border-slate-700' : 'border-slate-200';
 
   const fetchHistory = async () => {
     try {
@@ -79,8 +91,7 @@ export const InterviewSetupPage = () => {
   const avgScore = completedSessions.length > 0
     ? Math.round(
         completedSessions.reduce(
-          (acc, curr) =>
-            acc + (curr.overallReport?.averageScore || 0),
+          (acc, curr) => acc + (curr.overallReport?.averageScore || 0),
           0
         ) / completedSessions.length
       )
@@ -111,15 +122,11 @@ export const InterviewSetupPage = () => {
 
   return (
     <div className="space-y-8 pb-12">
-
-      {/* Toast */}
       {toast.message && (
         <Toast
           message={toast.message}
           type={toast.type}
-          onClose={() =>
-            setToast({ message: '', type: 'success' })
-          }
+          onClose={() => setToast({ message: '', type: 'success' })}
         />
       )}
 
@@ -190,23 +197,23 @@ export const InterviewSetupPage = () => {
               type="button"
               key={item.track}
               onClick={() => setIsModalOpen(true)}
-              className="text-left p-5 rounded-2xl bg-[#111827] border border-slate-800 hover:border-slate-600 transition-all cursor-pointer group shadow-lg flex flex-col justify-between"
+              className={`text-left p-5 rounded-2xl border hover:border-indigo-400 transition-all cursor-pointer group shadow-lg flex flex-col justify-between ${cardClass}`}
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-200">
+                <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${innerBadgeClass}`}>
                   {item.track}
                 </span>
 
-                <h4 className="text-base font-bold text-white mt-2 group-hover:text-indigo-300 transition-colors">
+                <h4 className={`text-base font-bold mt-2 group-hover:text-indigo-500 transition-colors ${cardHeadingClass}`}>
                   {item.name}
                 </h4>
 
-                <p className="text-xs text-slate-300 mt-1 line-clamp-2">
+                <p className={`text-xs mt-1 line-clamp-2 ${cardBodyClass}`}>
                   {item.desc}
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs font-semibold text-indigo-300 group-hover:translate-x-1 transition-transform">
+              <div className={`mt-4 pt-3 border-t flex items-center justify-between text-xs font-semibold text-indigo-500 group-hover:translate-x-1 transition-transform ${dividerClass}`}>
                 <span>Start Simulation</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
@@ -216,31 +223,30 @@ export const InterviewSetupPage = () => {
       </div>
 
       {/* Past Sessions History */}
-      <div className="bg-[#111827] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
-
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <History className="w-4 h-4 text-indigo-400" />
+      <div className={`border rounded-2xl p-6 shadow-xl space-y-4 ${cardClass}`}>
+        <div className={`flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${dividerClass}`}>
+          <h3 className={`text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${cardHeadingClass}`}>
+            <History className="w-4 h-4 text-indigo-500" />
             Interview History & Detailed Reports
           </h3>
 
-          <span className="text-xs text-slate-300">
+          <span className={`text-xs ${cardBodyClass}`}>
             {history.length} Sessions
           </span>
         </div>
 
         {loading ? (
-          <div className="py-6 text-center text-xs text-slate-300">
+          <div className={`py-6 text-center text-xs ${cardBodyClass}`}>
             Loading interview records...
           </div>
         ) : history.length === 0 ? (
-          <p className="text-xs text-slate-300 py-8 text-center">
+          <p className={`text-xs py-8 text-center ${cardBodyClass}`}>
             No interview sessions taken yet. Click
             {' '} "Configure New Mock Interview" to launch your
             first session!
           </p>
         ) : (
-          <div className="divide-y divide-slate-700/80">
+          <div className={`divide-y ${isDark ? 'divide-slate-700/80' : 'divide-slate-200'}`}>
             {history.map((h) => {
               const score = h.overallReport?.averageScore || 0;
               const date = new Date(h.createdAt).toLocaleDateString();
@@ -248,24 +254,24 @@ export const InterviewSetupPage = () => {
               return (
                 <div
                   key={h._id}
-                  className="py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-800/30 px-2 rounded-xl transition-colors group"
+                  className={`py-3 flex flex-wrap items-center justify-between gap-3 px-2 rounded-xl transition-colors group ${isDark ? 'hover:bg-slate-800/30' : 'hover:bg-slate-100'}`}
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-sm text-slate-100 group-hover:text-indigo-300 transition-colors">
+                      <span className={`font-semibold text-sm group-hover:text-indigo-500 transition-colors ${cardHeadingClass}`}>
                         {h.role}
                       </span>
 
-                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-medium">
+                      <span className={`text-xs px-2 py-0.5 rounded font-medium ${innerBadgeClass}`}>
                         {h.interviewType}
                       </span>
 
-                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800/60 text-slate-300">
+                      <span className={`text-xs px-2 py-0.5 rounded ${isDark ? 'bg-slate-800/60 text-slate-300' : 'bg-slate-100 text-slate-600'}`}>
                         {h.difficulty}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-300">
+                    <p className={`text-[11px] ${cardBodyClass}`}>
                       Date: {date} • Status:{' '}
                       <span className="uppercase font-semibold">
                         {h.status}
@@ -276,11 +282,11 @@ export const InterviewSetupPage = () => {
                   <div className="flex items-center space-x-4">
                     {h.status === 'completed' && (
                       <div className="text-right">
-                        <span className="text-xs font-mono font-bold text-indigo-300">
+                        <span className="text-xs font-mono font-bold text-indigo-500">
                           {score}/100
                         </span>
 
-                        <p className="text-[10px] text-slate-300">
+                        <p className={`text-[10px] ${cardBodyClass}`}>
                           {h.overallReport?.performanceRating}
                         </p>
                       </div>
@@ -288,10 +294,8 @@ export const InterviewSetupPage = () => {
 
                     <button
                       type="button"
-                      onClick={() =>
-                        navigate(`/interviews/room/${h._id}`)
-                      }
-                      className="px-3.5 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
+                      onClick={() => navigate(`/interviews/room/${h._id}`)}
+                      className="px-3.5 py-1.5 rounded-lg bg-indigo-600/20 text-indigo-500 hover:bg-indigo-600 hover:text-white border border-indigo-500/30 text-xs font-semibold transition-colors flex items-center gap-1"
                     >
                       <span>
                         {h.status === 'completed'
