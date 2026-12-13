@@ -1,17 +1,25 @@
 import React from 'react';
+import { useTheme } from '../../context/ThemeContext.jsx';
 
 export const DifficultyBadge = ({ difficulty }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const styles = {
-    Easy: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    Medium: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    Hard: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+    Easy: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30',
+    Medium: 'bg-amber-500/10 text-amber-500 border-amber-500/30',
+    Hard: 'bg-rose-500/10 text-rose-500 border-rose-500/30',
   };
 
-  const currentStyle = styles[difficulty] || 'bg-slate-800 text-slate-300 border-slate-700';
+  const fallbackStyle = isDark
+    ? 'bg-slate-800 text-slate-300 border-slate-700'
+    : 'bg-slate-100 text-slate-700 border-slate-300';
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${currentStyle}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+        styles[difficulty] || fallbackStyle
+      }`}
     >
       {difficulty}
     </span>
@@ -19,25 +27,34 @@ export const DifficultyBadge = ({ difficulty }) => {
 };
 
 export const StatusBadge = ({ status }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const styles = {
-    Solved: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
-    'In Progress': 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
-    'Not Started': 'bg-slate-700/30 text-slate-400 border-slate-700',
+    Solved: 'bg-indigo-500/10 text-indigo-500 border-indigo-500/30',
+    'In Progress': 'bg-cyan-500/10 text-cyan-500 border-cyan-500/30',
+    'Not Started': isDark
+      ? 'bg-slate-700/30 text-slate-300 border-slate-700'
+      : 'bg-slate-100 text-slate-700 border-slate-300',
   };
 
-  const currentStyle = styles[status] || 'bg-slate-800 text-slate-300 border-slate-700';
+  const fallbackStyle = isDark
+    ? 'bg-slate-800 text-slate-300 border-slate-700'
+    : 'bg-slate-100 text-slate-700 border-slate-300';
 
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${currentStyle}`}
+      className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${
+        styles[status] || fallbackStyle
+      }`}
     >
       <span
         className={`w-1.5 h-1.5 rounded-full mr-1.5 ${
           status === 'Solved'
-            ? 'bg-indigo-400'
+            ? 'bg-indigo-500'
             : status === 'In Progress'
-            ? 'bg-cyan-400'
-            : 'bg-slate-500'
+              ? 'bg-cyan-500'
+              : 'bg-slate-500'
         }`}
       />
       {status}
@@ -46,19 +63,28 @@ export const StatusBadge = ({ status }) => {
 };
 
 export const PlatformBadge = ({ platform }) => {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const colors = {
-    LeetCode: 'text-amber-400 bg-amber-400/10 border-amber-400/20',
-    Codeforces: 'text-blue-400 bg-blue-400/10 border-blue-400/20',
-    GeeksforGeeks: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-    CodeStudio: 'text-orange-400 bg-orange-400/10 border-orange-400/20',
-    CodeChef: 'text-yellow-500 bg-yellow-500/10 border-yellow-500/20',
-    AtCoder: 'text-purple-400 bg-purple-400/10 border-purple-400/20',
+    LeetCode: 'text-amber-500 bg-amber-500/10 border-amber-500/30',
+    Codeforces: 'text-blue-500 bg-blue-500/10 border-blue-500/30',
+    GeeksforGeeks: 'text-emerald-500 bg-emerald-500/10 border-emerald-500/30',
+    CodeStudio: 'text-orange-500 bg-orange-500/10 border-orange-500/30',
+    CodeChef: 'text-yellow-600 bg-yellow-500/10 border-yellow-500/30',
+    AtCoder: 'text-purple-500 bg-purple-500/10 border-purple-500/30',
   };
 
-  const current = colors[platform] || 'text-slate-300 bg-slate-800 border-slate-700';
+  const fallbackStyle = isDark
+    ? 'text-slate-300 bg-slate-800 border-slate-700'
+    : 'text-slate-700 bg-slate-100 border-slate-300';
 
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${current}`}>
+    <span
+      className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${
+        colors[platform] || fallbackStyle
+      }`}
+    >
       {platform}
     </span>
   );
